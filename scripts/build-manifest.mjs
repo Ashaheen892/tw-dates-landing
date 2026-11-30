@@ -314,7 +314,7 @@ const templates = [
 
 writeBundle({
   slug: "tw-dates-landing",
-  name: { ar: "مجموعة التمور", en: "Dates" },
+  name: { ar: "مجموعة التمور", en: "Dates Collection" },
   description: {
     ar: "صفحتا هبوط لمتاجر التمور. القصيم تعرض الأصناف وجدول الفرز ورحلة التمرة ومنشئ الصندوق، والموسم تختصر الطريق إلى الصندوق وخصم الكميات.",
     en: "Two landing pages for date stores. Qassim shows the varieties, the grading table, the harvest journey and a box builder. Mawsim goes straight to the box and bulk discounts.",
