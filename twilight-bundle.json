@@ -5521,20 +5521,20 @@
         {
             "id": "275713a1-0ebf-4be6-a6f6-dc83f7be8bd0",
             "path": "templates.qassim",
-            "category_id": "",
+            "category_id": 1337421468,
             "primary_color": "#4a2c17",
-            "thumbnail": "",
-            "is_default": true,
-            "public_preview_url": "https://salla.design/preview/s/ppz1291lksfs/qassim"
+            "thumbnail": null,
+            "public_preview_url": "https://salla.design/preview/s/ppz1291lksfs/qassim",
+            "is_default": true
         },
         {
             "id": "cafa9549-3cbf-4d4f-8e92-181598773de4",
             "path": "templates.mawsim",
-            "category_id": "",
+            "category_id": null,
             "primary_color": "#6f7f5c",
-            "thumbnail": "",
-            "is_default": false,
-            "public_preview_url": "https://salla.design/preview/s/ppz1291lksfs/mawsim"
+            "thumbnail": null,
+            "public_preview_url": "https://salla.design/preview/s/ppz1291lksfs/mawsim",
+            "is_default": false
         }
     ]
 }
