@@ -287,6 +287,49 @@ const components = [
     }),
   },
   {
+    title: "ختم الموسم",
+    icon: "sicon-star",
+    name: "harvest-seal",
+    props: { "min-height": "0" },
+    fields: [
+      sw("show", "إظهار ختم العرض", true, "يظهر ختم مثمّن في وسط الصفحة، وختم صغير يبقى لإعادة فتحه."),
+      plain("delay", "بعد كم ثانية", "6", "رقم. صفر يعني فور فتح الصفحة."),
+      sw("once", "مرة واحدة في الزيارة", true, "إذا أغلقه الزائر لا يعود تلقائياً في هذه الزيارة."),
+      text("seal", "نص الختم", L("موسم", "Season"), { max: 12 }),
+      text("kicker", "السطر العلوي", L("عرض الصندوق", "Box offer")),
+      text("title", "العنوان", L("صندوق سكري ٣ كيلو", "A 3 kg Sukkari box")),
+      area("text", "النص", L("اطلب صندوقين هذا الأسبوع والتوصيل المبرّد مجاناً داخل القصيم.", "Order two boxes this week and chilled delivery is free inside Qassim.")),
+      text("weight", "الوزن", L("٣ كيلو", "3 kg"), { max: 24 }),
+      image("image", "صورة الصنف", "المقاس المقترح 800×800 بكسل، تُقص ختماً مثمّناً.", IMG.sukkari),
+      text("price", "السعر", L("١٤٥ ر.س", "SAR 145"), { max: 30 }),
+      text("old_price", "السعر قبل الخصم", L("١٧٥ ر.س", "SAR 175"), { max: 30 }),
+      text("button", "نص الزر", L("اطلب الصندوق", "Order the box")),
+      url("url", "رابط الزر", "#box", buyHint),
+    ],
+  },
+  {
+    title: "أختام الريل",
+    icon: "sicon-play",
+    name: "seal-reels",
+    props: { "min-height": "520px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("من المزرعة", "From the farm")),
+      text("title", "عنوان القسم", L("الموسم في أختام", "The season in seals")),
+      area("text", "النص", L("اضغط الختم ليشغّل لقطة النخلة أو التمر.", "Tap a seal to play the palm or the dates.")),
+      collection("clips", "ختم", [
+        text("title", "العنوان", L("النخلة والثمر", "Palm and fruit"), { max: 60 }),
+        text("caption", "سطر صغير", L("بريدة", "Buraydah"), { max: 80 }),
+        image("poster", "صورة الغلاف", "المقاس المقترح 800×800 بكسل، تُقص ختماً."),
+        plain("video", "رابط الفيديو", "", "ملف mp4 مباشر."),
+      ], [
+        { title: L("النخلة والثمر", "Palm and fruit"), caption: L("على الشجرة", "On the tree"), poster: IMG.sukkari, video: "https://videos.pexels.com/video-files/14158721/14158721-sd_960_506_30fps.mp4" },
+        { title: L("السعف", "The fronds"), caption: L("من تحت", "From below"), poster: IMG.branch, video: "https://videos.pexels.com/video-files/14160251/14160251-sd_960_506_30fps.mp4" },
+        { title: L("تمر الصحفة", "Dates in the bowl"), caption: L("جاهز للتقديم", "Ready to serve"), poster: IMG.bowl, video: "https://videos.pexels.com/video-files/20497133/20497133-sd_640_360_25fps.mp4" },
+      ], 1, 6),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
     title: "فوتر النخلة",
     icon: "sicon-store",
     name: "palm-footer",
@@ -308,8 +351,8 @@ const components = [
 
 const tail = ["palm-tally", "farm-seals", "souq-partners", "palm-contact", "palm-footer"];
 const templates = [
-  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["palm-bar", "palm-hero", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail] },
-  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["palm-bar", "box-builder", "variety-shelf", "bulk-tiers", "majlis-notes", "date-faq", ...tail] },
+  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["palm-bar", "harvest-seal", "palm-hero", "seal-reels", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail] },
+  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["palm-bar", "harvest-seal", "box-builder", "seal-reels", "variety-shelf", "bulk-tiers", "majlis-notes", "date-faq", ...tail] },
 ];
 
 writeBundle({
