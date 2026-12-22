@@ -1,4 +1,4 @@
-import { L, px, text, area, plain, color, sw, image, url, num, collection, buyHint, headerFields, footerFields, statsFields, brandsFields, partnersFields, contactFields, writeBundle } from "./kit.mjs";
+import { L, px, text, area, plain, color, sw, image, url, num, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, writeBundle } from "./kit.mjs";
 
 const IMG = {
   hero: px(17869814, 1200),
@@ -19,23 +19,6 @@ const IMG = {
 };
 
 const components = [
-  {
-    title: "رأس النخلة",
-    icon: "sicon-store",
-    name: "palm-bar",
-    props: { "min-height": "76px" },
-    fields: headerFields({
-      thumbDesc: "المقاس المقترح 112×112 بكسل، مربعة، تُقص على شكل ختم مثمّن. صورة تمرة أو شعار. تظهر بحجم ٢٨×٢٨ بكسل.",
-      bars: [
-        ["موسم سكري ١٤٤٧ وصل — فرز يدوي", "The 1447 Sukkari season is here — hand-sorted", "image", "", IMG.thumb, "still"],
-        ["توصيل مبرّد خلال ٤٨ ساعة", "Chilled delivery within 48 hours", "icon", "sicon-shipping-fast", "", "right"],
-        ["خصم الكميات للمناسبات والشركات", "Bulk discounts for occasions and companies", "icon", "sicon-star", "", "right"],
-      ],
-      brand: ["نخلة القصيم", "Qassim Palm"], mark: ["تمور الموسم", "Season dates"],
-      links: [[["الأصناف", "Varieties"], "#varieties"], [["صندوقك", "Your box"], "#box"], [["الكميات", "Bulk"], "#bulk"], [["الأسئلة", "Questions"], "#faq"]],
-      fontDesc: "الافتراضي خط المتجر من سلة. فعّله فقط إذا أردت خط المسيري للعناوين والمرعي للنص.",
-    }),
-  },
   {
     title: "واجهة النخلة",
     icon: "sicon-image",
@@ -329,30 +312,12 @@ const components = [
       color("bg_color", "لون الخلفية"),
     ],
   },
-  {
-    title: "فوتر النخلة",
-    icon: "sicon-store",
-    name: "palm-footer",
-    props: { "min-height": "300px" },
-    fields: footerFields({
-      announce: ["توصيل مبرّد لكل المملكة — فرز يدوي لكل حبة", "Chilled delivery across the Kingdom — every date sorted by hand"],
-      brand: ["نخلة القصيم", "Qassim Palm"], mark: ["تمور الموسم", "Season dates"],
-      about: ["مزرعة عائلية في بريدة منذ ١٩٨٨، نبيع تمر الموسم مباشرة من المزرعة.", "A family farm in Buraydah since 1988, selling season dates straight from the farm."],
-      payBg: "#fffaf2", payInk: "#3a2414", payAccent: "#c4802f",
-      col1Title: ["الأصناف", "Varieties"],
-      col1: [[["سكري مفتّل", "Rolled Sukkari"], "#varieties"], [["خلاص", "Khalas"], "#varieties"], [["عجوة", "Ajwa"], "#varieties"], [["مجدول", "Medjool"], "#varieties"]],
-      col2: [[["الأسئلة", "Questions"], "#faq"], [["خصم الكميات", "Bulk discounts"], "#bulk"], [["التوصيل المبرّد", "Chilled delivery"], "#faq"], [["تواصل معنا", "Contact"], "#contact"]],
-      copyright: ["© ٢٠٢٦ نخلة القصيم. جميع الحقوق محفوظة.", "© 2026 Qassim Palm. All rights reserved."],
-      waMessage: ["مرحباً، أبي أسأل عن التمر", "Hello, I have a question about the dates"],
-      waBg: "#3a2414", waInk: "#fffaf2", topBg: "#c4802f", topInk: "#3a2414",
-    }),
-  },
 ];
 
-const tail = ["palm-tally", "farm-seals", "souq-partners", "palm-contact", "palm-footer"];
+const tail = ["palm-tally", "farm-seals", "souq-partners", "palm-contact"];
 const templates = [
-  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["palm-bar", "harvest-seal", "palm-hero", "seal-reels", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail] },
-  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["palm-bar", "harvest-seal", "box-builder", "seal-reels", "variety-shelf", "bulk-tiers", "majlis-notes", "date-faq", ...tail] },
+  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["harvest-seal", "palm-hero", "seal-reels", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail] },
+  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["harvest-seal", "box-builder", "seal-reels", "variety-shelf", "bulk-tiers", "majlis-notes", "date-faq", ...tail] },
 ];
 
 writeBundle({
