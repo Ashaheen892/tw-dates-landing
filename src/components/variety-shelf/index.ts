@@ -3,7 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { getConfig, localizedString, t } from "../../utils/config.js";
 import { renderCta, schemeOf } from "../../utils/landing.js";
 import { mount } from "../../utils/section.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { emptyCopy, heading, localDigits, numOf, rows } from "../../utils/ui.js";
 
 const css = `
@@ -62,7 +62,7 @@ export default class VarietyShelf extends LitElement {
         ${item ? html`
           <div class="nk-vs-tabs" role="tablist">${items.map((row, at) => html`<button type="button" role="tab" aria-selected=${row === item ? "true" : "false"} @click=${() => { this.active = at; }}>${row.name}</button>`)}</div>
           <article class="nk-vs-card nk-rev" role="tabpanel">
-            <figure class="nk-vs-photo nk-arch">${item.image ? html`<img src=${item.image} alt=${item.name} loading="lazy" />` : html`<span class="nk-ph"></span>`}</figure>
+            <figure class="nk-vs-photo nk-arch">${item.image ? html`<img src=${item.image} alt=${item.name} loading=${lazyMode()} />` : html`<span class="nk-ph"></span>`}</figure>
             <div>
               <h3>${item.name}</h3>
               ${item.origin ? html`<p class="nk-vs-origin">${item.origin}</p>` : nothing}

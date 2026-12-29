@@ -1,5 +1,7 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { getCollectionItems, getLocale, linkHref, localizedString, t, unwrapValue } from "./config.js";
+import { lazyMode } from "./styles.js";
+import { money } from "./landing.js";
 
 export function arDigits(n: number): string {
   return String(Math.max(0, n)).padStart(2, "0").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
@@ -53,18 +55,18 @@ export function heading(cfg: Record<string, any>, extra = ""): TemplateResult | 
 export function img(src: unknown, alt: string, extra = ""): TemplateResult | typeof nothing {
   const url = String(src || "").trim();
   if (!url) return html`<span class="nk-ph ${extra}" aria-hidden="true"></span>`;
-  return html`<img class=${extra} src=${url} alt=${alt} loading="lazy" decoding="async" />`;
+  return html`<img class=${extra} src=${url} alt=${alt} loading=${lazyMode()} decoding="async" />`;
 }
 
 export function hrefOf(value: unknown): string {
   return linkHref(value);
 }
 
-/** A price in the store currency, or the raw text if Salla is not on the page. */
+/** A price in the store's own currency. The preview has no real store, so it shows riyals like the demo copy. */
 export function priceText(amount: number): string {
   const api = (window as any).Salla;
-  if (api?.money) {
-    try { return String(api.money(amount)); } catch { /* fall through */ }
+  if (api?.money && document.documentElement.dataset.lpEditing === "0") {
+    try { return money(amount); } catch { /* fall through */ }
   }
   return `${localDigits(Math.round(amount).toLocaleString("en-US"))} ${t({ ar: "ر.س", en: "SAR" })}`;
 }

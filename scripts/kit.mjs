@@ -145,6 +145,17 @@ export function contactFields(o) {
   ];
 }
 
+/** Applies the values a template changes in one section, such as its colours or heading. */
+function tune(component, values) {
+  for (const [id, value] of Object.entries(values || {})) {
+    const field = component.fields.find((item) => item.id === id);
+    if (!field) throw new Error(`${component.name}: no field ${id}`);
+    if (field.format === "dropdown-list") field.value = field.selected = field.options.filter((item) => item.value === value);
+    else field.value = value;
+  }
+  return component;
+}
+
 /** Writes the bundle, the page templates, and the public and dist copies. */
 export function writeBundle(meta, components, templates) {
   const KNOWN = { "sicon-layers": "sicon-list", "sicon-chart": "sicon-star", "sicon-shopping-bag": "sicon-box", "sicon-chat-bubbles": "sicon-chat", "sicon-award": "sicon-star2", "sicon-users": "sicon-store", "sicon-phone": "sicon-chat" };
@@ -164,7 +175,7 @@ export function writeBundle(meta, components, templates) {
     description: meta.description,
     author: { name: "Saji", email: "sajispprt@gmail.com", url: "https://saji-tech.com/" },
     author_email: "sajispprt@gmail.com",
-    support_url: `https://github.com/Ashaheen892/${meta.slug}`,
+    support_url: "https://saji-tech.com/",
     repository: `https://github.com/Ashaheen892/${meta.slug}`,
     features: ["landing-page-templates"],
     components,
@@ -191,7 +202,7 @@ export function writeBundle(meta, components, templates) {
   for (const template of templates) {
     const missing = template.order.filter((name) => !byName.has(name));
     if (missing.length) throw new Error(`${template.name}: unknown ${missing.join(", ")}`);
-    const list = template.order.map((name) => structuredClone(byName.get(name)));
+    const list = template.order.map((name) => tune(structuredClone(byName.get(name)), template.tune?.[name]));
     fs.writeFileSync(new URL(`templates/${template.name}.json`, root), `${JSON.stringify({ id: kid(`template|${meta.slug}|${template.name}`), components: list }, null, 2)}\n`);
   }
   console.log("pages:", templates.map((template) => `${template.name}(${template.order.length})`).join(", "));

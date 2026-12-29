@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { getConfig, localizedString } from "../../utils/config.js";
 import { schemeOf } from "../../utils/landing.js";
 import { mount } from "../../utils/section.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { emptyCopy, heading, localDigits, rows } from "../../utils/ui.js";
 
 const css = `
@@ -46,7 +46,7 @@ export default class HarvestPath extends LitElement {
       <div class="nk-wrap">
         ${heading(cfg)}
         ${steps.length ? html`<ol class="nk-hp" style=${`--n:${steps.length}`}>${steps.map((row, at) => html`<li class="nk-hp-step nk-rev" style=${`--i:${at}`}>
-          <figure>${row.image ? html`<img src=${row.image} alt=${row.title} loading="lazy" />` : html`<span>${localDigits(at + 1)}</span>`}</figure>
+          <figure>${row.image ? html`<img src=${row.image} alt=${row.title} loading=${lazyMode()} />` : html`<span>${localDigits(at + 1)}</span>`}</figure>
           ${row.when ? html`<span class="nk-hp-month">${row.when}</span>` : nothing}
           <h3>${row.title}</h3>
           ${row.text ? html`<p>${row.text}</p>` : nothing}

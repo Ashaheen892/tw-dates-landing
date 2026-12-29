@@ -124,8 +124,17 @@ function markEditing() {
   }
 }
 __name(markEditing, "markEditing");
+function markOnPrimary() {
+  const root = document.documentElement, css2 = getComputedStyle(root);
+  if (css2.getPropertyValue("--color-primary-reverse").trim() || !css2.getPropertyValue("--color-primary").trim()) return;
+  const probe = document.createElement("i");
+  probe.style.cssText = "display:none;color:var(--color-primary)", root.appendChild(probe);
+  const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || ["0", "0", "0"]).map(Number);
+  probe.remove(), root.style.setProperty("--nk-on-primary", (r * 299 + g * 587 + b * 114) / 1e3 > 150 ? "#1a1a1a" : "#ffffff");
+}
+__name(markOnPrimary, "markOnPrimary");
 function injectStyles(id, css2) {
-  markEditing();
+  markEditing(), markOnPrimary();
   let style = document.getElementById(id);
   style || (style = document.createElement("style"), style.id = id, document.head.appendChild(style)), style.textContent !== css2 && (style.textContent = css2);
 }
@@ -180,14 +189,14 @@ body:has(.nk-host) { background: #f7efe2; }
 .nk-head { max-width: 680px; margin: 0 auto clamp(28px, 4vw, 52px); text-align: center; }
 .nk-head.is-start { margin-inline: 0; text-align: start; }
 .nk-lead { color: var(--muted); margin-top: 10px; }
-.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3rem; padding: 12px 28px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s, transform .3s; border: 1px solid var(--color-primary, var(--accent)); background: var(--color-primary, var(--accent)); color: var(--color-primary-reverse, #fff); }
-.nk-root a.nk-btn, .nk-root button.nk-btn { color: var(--color-primary-reverse, #fff); }
+.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3rem; padding: 12px 28px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s, transform .3s; border: 1px solid var(--color-primary, var(--accent)); background: var(--color-primary, var(--accent)); color: var(--color-primary-reverse, var(--nk-on-primary, #fff)); }
+.nk-root a.nk-btn, .nk-root button.nk-btn { color: var(--color-primary-reverse, var(--nk-on-primary, #fff)); }
 .nk-root a.nk-btn.ghost, .nk-root button.nk-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .nk-root a.nk-btn.ghost:hover, .nk-root button.nk-btn.ghost:hover { border-color: var(--ink); }
 .nk-root a.nk-btn.light, .nk-root button.nk-btn.light { background: #fff; border-color: #fff; color: #1a1a1a; }
 .nk-btn:focus-visible, .nk-root a:focus-visible, .nk-root button:focus-visible, .nk-root input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nk-rev { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
-.nk-rev.in { opacity: 1; transform: none; }
+.nk-rev { transform: translateY(14px); transition: transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+.nk-rev.in { transform: none; }
 .nk-empty { padding: 1.2rem; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
 .nk-ph { display: block; width: 100%; height: 100%; min-height: 120px; background: linear-gradient(135deg, var(--soft), var(--soft-2)); }
 .nk-hint { font-size: .72rem; color: var(--muted); }
@@ -227,7 +236,7 @@ var __defProp2 = Object.defineProperty, __decorateClass = /* @__PURE__ */ __name
 const octagon = "polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)", css = `
 .nk-seal-host { height: 0; min-height: 0; overflow: visible; background: transparent; container-type: normal; }
 .nk-seal-hint { margin: 12px; text-align: center; }
-.nk-seal-pin { position: fixed; z-index: 70; top: 38%; inset-inline-start: 14px; width: 76px; height: 76px; display: grid; place-items: center; padding: 8px; border: 0; background: var(--color-primary, #3a2414); color: var(--color-primary-reverse, #fffaf2); font-family: var(--font-main, inherit); font-size: .72rem; font-weight: 700; cursor: pointer; clip-path: ${octagon}; }
+.nk-seal-pin { position: fixed; z-index: 70; bottom: 84px; inset-inline-start: 14px; width: 72px; height: 72px; display: grid; place-items: center; padding: 8px; border: 0; background: var(--color-primary, #3a2414); color: var(--color-primary-reverse, #fffaf2); font-family: var(--font-main, inherit); font-size: .72rem; font-weight: 700; cursor: pointer; clip-path: ${octagon}; }
 .nk-seal-back { position: fixed; z-index: 120; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(58 36 20 / 62%); }
 .nk-seal-mark { position: relative; width: min(520px, 92vw); height: min(520px, 92vw); aspect-ratio: 1; overflow: hidden; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 78px 72px 64px; text-align: center; color: var(--ink, #3a2414); background: var(--card, #fffaf2); font-family: var(--font-main, inherit); clip-path: ${octagon}; filter: drop-shadow(0 22px 30px rgb(58 36 20 / 32%)); }
 .nk-seal-mark::before { content: ""; position: absolute; inset: 14px; pointer-events: none; clip-path: ${octagon}; box-shadow: inset 0 0 0 1.5px #c4802f; }
@@ -284,15 +293,9 @@ html.nk-seal-lock { overflow: hidden; }
   }
   arm() {
     const cfg = getConfig(this.config);
-    if (flag(cfg.show)) {
-      if (this.editing()) {
-        this.open = !0;
-        return;
-      }
-      flag(cfg.once) && this.remembered() || (this.wait = window.setTimeout(() => {
-        this.open = !0;
-      }, Math.max(0, numOf(cfg.delay, 6)) * 1e3));
-    }
+    flag(cfg.show) && (this.editing() || flag(cfg.once) && this.remembered() || (this.wait = window.setTimeout(() => {
+      this.open = !0;
+    }, Math.max(0, numOf(cfg.delay, 6)) * 1e3)));
   }
   shut() {
     if (this.open = !1, !this.editing())

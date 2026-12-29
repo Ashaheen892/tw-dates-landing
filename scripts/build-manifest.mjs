@@ -1,7 +1,7 @@
-import { L, px, text, area, plain, color, sw, image, url, num, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, writeBundle } from "./kit.mjs";
+import { L, px, text, area, plain, color, sw, image, url, num, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, scheme, writeBundle } from "./kit.mjs";
 
 const IMG = {
-  hero: px(17869814, 1200),
+  hero: px(15807109, 1200),
   bowl: px(15807109, 1200),
   sukkari: px(20632754, 900),
   khalas: px(4461563, 900),
@@ -31,7 +31,7 @@ const components = [
       text("title_accent", "الكلمة المميزة", L("من مزارع القصيم", "from Qassim farms"), { max: 60 }),
       area("text", "النص", L("تمر سكري مفتّل يُفرز باليد حبةً حبة، ويُحفظ مبرّداً من المزرعة حتى بابك. حلاوة متوازنة وقوام طري يذوب.", "Hand-rolled Sukkari sorted one date at a time and kept chilled from the farm to your door.")),
       image("image", "الصورة", "المقاس المقترح 1000×1250 بكسل (طولية). تُقص بقوس محرابي.", IMG.hero),
-      text("image_alt", "وصف الصورة", L("تمر سكري في سلة خوص", "Sukkari dates in a palm basket")),
+      text("image_alt", "وصف الصورة", L("تمر سكري في إناء نحاسي", "Sukkari dates in a brass bowl")),
       collection("facts", "معلومة", [text("value", "القيمة", L("٣ كجم", "3 kg"), { max: 20 }), text("label", "الوصف", L("صافي الوزن", "Net weight"), { max: 40 })], [
         { value: L("٣ كجم", "3 kg"), label: L("صافي الصندوق", "Box net weight") },
         { value: L("درجة أولى", "Grade one"), label: L("فرز يدوي", "Hand-sorted") },
@@ -275,7 +275,7 @@ const components = [
     name: "harvest-seal",
     props: { "min-height": "0" },
     fields: [
-      sw("show", "إظهار ختم العرض", true, "يظهر ختم مثمّن في وسط الصفحة، وختم صغير يبقى لإعادة فتحه."),
+      sw("show", "إظهار ختم العرض", true, "يظهر ختم مثمّن في وسط الصفحة بعد المدة المحددة، وختم صغير يبقى لإعادة فتحه. في المعاينة اضغط الختم الصغير لعرضه."),
       plain("delay", "بعد كم ثانية", "6", "رقم. صفر يعني فور فتح الصفحة."),
       sw("once", "مرة واحدة في الزيارة", true, "إذا أغلقه الزائر لا يعود تلقائياً في هذه الزيارة."),
       text("seal", "نص الختم", L("موسم", "Season"), { max: 12 }),
@@ -312,19 +312,46 @@ const components = [
       color("bg_color", "لون الخلفية"),
     ],
   },
+  {
+    title: "واجهة الموسم",
+    icon: "sicon-calendar-time",
+    name: "season-hero",
+    props: { "min-height": "680px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("صناديق الموسم", "Season boxes"), { max: 50 }),
+      text("title", "العنوان", L("ثلاثة أصناف", "Three varieties"), { max: 80 }),
+      text("title_accent", "الكلمة المميزة", L("في صندوق واحد", "in one box"), { max: 60 }),
+      area("text", "النص", L("سكري وعجوة ومجدول من محصول هذا الموسم، مفروزة ومغلفة وجاهزة للضيافة أو الإهداء.", "Sukkari, Ajwa and Medjool from this season's harvest, sorted, packed and ready to serve or gift.")),
+      text("button", "نص الزر", L("ركّب صندوقك", "Build your box")),
+      url("url", "رابط الزر", "#box", buyHint),
+      text("price", "السعر", L("من ٩٥ ر.س", "From SAR 95"), { max: 30 }),
+      collection("arches", "قوس", [text("name", "الصنف", L("", ""), { max: 30 }), image("image", "الصورة", "المقاس المقترح 800×1000 بكسل (طولية).")], [
+        { name: L("عجوة", "Ajwa"), image: IMG.ajwa }, { name: L("سكري", "Sukkari"), image: IMG.sukkari }, { name: L("مجدول", "Medjool"), image: IMG.majdool },
+      ], 1, 3),
+      collection("stages", "مرحلة", [text("month", "الشهر", L("", ""), { max: 30 }), text("name", "المرحلة", L("", ""), { max: 30 }), text("note", "سطر صغير", L("", ""), { max: 60 })], [
+        { month: L("يونيو", "June"), name: L("خلال", "Khalal"), note: L("لون أصفر وقوام مقرمش", "Yellow and crisp") },
+        { month: L("أغسطس", "August"), name: L("رطب", "Rutab"), note: L("طري ويذوب", "Soft and melting") },
+        { month: L("سبتمبر", "September"), name: L("تمر", "Tamr"), note: L("مكتمل النضج، وهو المتوفر الآن", "Fully ripe, available now") },
+        { month: L("طوال السنة", "All year"), name: L("مبرّد", "Chilled"), note: L("محفوظ حتى الموسم القادم", "Stored until next season") },
+      ], 0, 4),
+      plain("now", "رقم المرحلة المميزة", "3", "رقم المرحلة الحالية بالترتيب. صفر يلغي التمييز."),
+      color("bg_color", "لون الخلفية"),
+      scheme(),
+    ],
+  },
 ];
 
 const tail = ["palm-tally", "farm-seals", "souq-partners", "palm-contact"];
 const templates = [
-  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["harvest-seal", "palm-hero", "seal-reels", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail] },
-  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["harvest-seal", "box-builder", "seal-reels", "variety-shelf", "bulk-tiers", "majlis-notes", "date-faq", ...tail] },
+  { name: "qassim", is_default: true, primary_color: "#4a2c17", order: ["palm-hero", "seal-reels", "variety-shelf", "grade-table", "harvest-path", "box-builder", "majlis-notes", "bulk-tiers", "date-faq", ...tail, "harvest-seal"] },
+  { name: "mawsim", is_default: false, primary_color: "#6f7f5c", order: ["season-hero", "box-builder", "palm-tally", "bulk-tiers", "variety-shelf", "majlis-notes", "seal-reels", "harvest-path", "grade-table", "farm-seals", "date-faq", "souq-partners", "palm-contact", "harvest-seal"] },
 ];
 
 writeBundle({
   slug: "tw-dates-landing",
   name: { ar: "مجموعة التمور", en: "Dates Collection" },
   description: {
-    ar: "صفحتا هبوط لمتاجر التمور. القصيم تعرض الأصناف وجدول الفرز ورحلة التمرة ومنشئ الصندوق، والموسم تختصر الطريق إلى الصندوق وخصم الكميات.",
-    en: "Two landing pages for date stores. Qassim shows the varieties, the grading table, the harvest journey and a box builder. Mawsim goes straight to the box and bulk discounts.",
+    ar: "صفحتا هبوط لمتاجر التمور. القصيم تعرض الأصناف وجدول الفرز ورحلة التمرة ومنشئ الصندوق، والموسم تبدأ بتقويم الحصاد وثلاثة أصناف ثم الصندوق وخصم الكميات.",
+    en: "Two landing pages for date stores. Qassim shows the varieties, the grading table, the harvest journey and a box builder. Mawsim opens with the harvest calendar and three varieties, then the box and bulk discounts.",
   },
 }, components, templates);

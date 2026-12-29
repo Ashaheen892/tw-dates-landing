@@ -2,64 +2,13 @@
   "id": "cafa9549-3cbf-4d4f-8e92-181598773de4",
   "components": [
     {
-      "title": "ختم الموسم",
-      "icon": "sicon-star",
-      "name": "harvest-seal",
+      "title": "واجهة الموسم",
+      "icon": "sicon-calendar-time",
+      "name": "season-hero",
       "props": {
-        "min-height": "0"
+        "min-height": "680px"
       },
       "fields": [
-        {
-          "id": "show",
-          "type": "boolean",
-          "format": "switch",
-          "label": "إظهار ختم العرض",
-          "icon": "sicon-toggle-off",
-          "required": false,
-          "description": "يظهر ختم مثمّن في وسط الصفحة، وختم صغير يبقى لإعادة فتحه.",
-          "value": true,
-          "selected": true
-        },
-        {
-          "id": "delay",
-          "type": "string",
-          "format": "text",
-          "label": "بعد كم ثانية",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": "رقم. صفر يعني فور فتح الصفحة.",
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "6"
-        },
-        {
-          "id": "once",
-          "type": "boolean",
-          "format": "switch",
-          "label": "مرة واحدة في الزيارة",
-          "icon": "sicon-toggle-off",
-          "required": false,
-          "description": "إذا أغلقه الزائر لا يعود تلقائياً في هذه الزيارة.",
-          "value": true,
-          "selected": true
-        },
-        {
-          "id": "seal",
-          "type": "string",
-          "format": "text",
-          "label": "نص الختم",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 12,
-          "value": {
-            "ar": "موسم",
-            "en": "Season"
-          }
-        },
         {
           "id": "kicker",
           "type": "string",
@@ -70,10 +19,10 @@
           "required": false,
           "description": null,
           "minLength": 0,
-          "maxLength": 180,
+          "maxLength": 50,
           "value": {
-            "ar": "عرض الصندوق",
-            "en": "Box offer"
+            "ar": "صناديق الموسم",
+            "en": "Season boxes"
           }
         },
         {
@@ -86,10 +35,26 @@
           "required": false,
           "description": null,
           "minLength": 0,
-          "maxLength": 180,
+          "maxLength": 80,
           "value": {
-            "ar": "صندوق سكري ٣ كيلو",
-            "en": "A 3 kg Sukkari box"
+            "ar": "ثلاثة أصناف",
+            "en": "Three varieties"
+          }
+        },
+        {
+          "id": "title_accent",
+          "type": "string",
+          "format": "text",
+          "label": "الكلمة المميزة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 60,
+          "value": {
+            "ar": "في صندوق واحد",
+            "en": "in one box"
           }
         },
         {
@@ -104,66 +69,8 @@
           "minLength": 0,
           "maxLength": 800,
           "value": {
-            "ar": "اطلب صندوقين هذا الأسبوع والتوصيل المبرّد مجاناً داخل القصيم.",
-            "en": "Order two boxes this week and chilled delivery is free inside Qassim."
-          }
-        },
-        {
-          "id": "weight",
-          "type": "string",
-          "format": "text",
-          "label": "الوزن",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 24,
-          "value": {
-            "ar": "٣ كيلو",
-            "en": "3 kg"
-          }
-        },
-        {
-          "id": "image",
-          "type": "string",
-          "format": "image",
-          "label": "صورة الصنف",
-          "icon": "sicon-image",
-          "required": false,
-          "description": "المقاس المقترح 800×800 بكسل، تُقص ختماً مثمّناً.",
-          "value": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900"
-        },
-        {
-          "id": "price",
-          "type": "string",
-          "format": "text",
-          "label": "السعر",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 30,
-          "value": {
-            "ar": "١٤٥ ر.س",
-            "en": "SAR 145"
-          }
-        },
-        {
-          "id": "old_price",
-          "type": "string",
-          "format": "text",
-          "label": "السعر قبل الخصم",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 30,
-          "value": {
-            "ar": "١٧٥ ر.س",
-            "en": "SAR 175"
+            "ar": "سكري وعجوة ومجدول من محصول هذا الموسم، مفروزة ومغلفة وجاهزة للضيافة أو الإهداء.",
+            "en": "Sukkari, Ajwa and Medjool from this season's harvest, sorted, packed and ready to serve or gift."
           }
         },
         {
@@ -178,8 +85,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "اطلب الصندوق",
-            "en": "Order the box"
+            "ar": "ركّب صندوقك",
+            "en": "Build your box"
           }
         },
         {
@@ -194,6 +101,223 @@
           "minLength": 0,
           "maxLength": 500,
           "value": "#box"
+        },
+        {
+          "id": "price",
+          "type": "string",
+          "format": "text",
+          "label": "السعر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 30,
+          "value": {
+            "ar": "من ٩٥ ر.س",
+            "en": "From SAR 95"
+          }
+        },
+        {
+          "id": "arches",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 3,
+          "item_label": "قوس",
+          "fields": [
+            {
+              "id": "arches.name",
+              "type": "string",
+              "format": "text",
+              "label": "الصنف",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "arches.image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 800×1000 بكسل (طولية).",
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "arches.name": {
+                "ar": "عجوة",
+                "en": "Ajwa"
+              },
+              "arches.image": "https://images.pexels.com/photos/3993529/pexels-photo-3993529.jpeg?auto=compress&cs=tinysrgb&w=900"
+            },
+            {
+              "arches.name": {
+                "ar": "سكري",
+                "en": "Sukkari"
+              },
+              "arches.image": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900"
+            },
+            {
+              "arches.name": {
+                "ar": "مجدول",
+                "en": "Medjool"
+              },
+              "arches.image": "https://images.pexels.com/photos/15913423/pexels-photo-15913423.jpeg?auto=compress&cs=tinysrgb&w=900"
+            }
+          ]
+        },
+        {
+          "id": "stages",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 4,
+          "item_label": "مرحلة",
+          "fields": [
+            {
+              "id": "stages.month",
+              "type": "string",
+              "format": "text",
+              "label": "الشهر",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "stages.name",
+              "type": "string",
+              "format": "text",
+              "label": "المرحلة",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "stages.note",
+              "type": "string",
+              "format": "text",
+              "label": "سطر صغير",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 60,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ],
+          "value": [
+            {
+              "stages.month": {
+                "ar": "يونيو",
+                "en": "June"
+              },
+              "stages.name": {
+                "ar": "خلال",
+                "en": "Khalal"
+              },
+              "stages.note": {
+                "ar": "لون أصفر وقوام مقرمش",
+                "en": "Yellow and crisp"
+              }
+            },
+            {
+              "stages.month": {
+                "ar": "أغسطس",
+                "en": "August"
+              },
+              "stages.name": {
+                "ar": "رطب",
+                "en": "Rutab"
+              },
+              "stages.note": {
+                "ar": "طري ويذوب",
+                "en": "Soft and melting"
+              }
+            },
+            {
+              "stages.month": {
+                "ar": "سبتمبر",
+                "en": "September"
+              },
+              "stages.name": {
+                "ar": "تمر",
+                "en": "Tamr"
+              },
+              "stages.note": {
+                "ar": "مكتمل النضج، وهو المتوفر الآن",
+                "en": "Fully ripe, available now"
+              }
+            },
+            {
+              "stages.month": {
+                "ar": "طوال السنة",
+                "en": "All year"
+              },
+              "stages.name": {
+                "ar": "مبرّد",
+                "en": "Chilled"
+              },
+              "stages.note": {
+                "ar": "محفوظ حتى الموسم القادم",
+                "en": "Stored until next season"
+              }
+            }
+          ]
+        },
+        {
+          "id": "now",
+          "type": "string",
+          "format": "text",
+          "label": "رقم المرحلة المميزة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": "رقم المرحلة الحالية بالترتيب. صفر يلغي التمييز.",
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "3"
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
         },
         {
           "id": "color_scheme",
@@ -237,7 +361,7 @@
           ]
         }
       ],
-      "key": "78131c63-569a-448f-b622-6e99b6cfa961",
+      "key": "fc5859e0-3328-426a-bfdf-8cc919ea8ed8",
       "image": ""
     },
     {
@@ -759,11 +883,11 @@
       "image": ""
     },
     {
-      "title": "أختام الريل",
-      "icon": "sicon-play",
-      "name": "seal-reels",
+      "title": "أرقام المزرعة (إحصائيات)",
+      "icon": "sicon-star",
+      "name": "palm-tally",
       "props": {
-        "min-height": "520px"
+        "min-height": "340px"
       },
       "fields": [
         {
@@ -778,8 +902,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "من المزرعة",
-            "en": "From the farm"
+            "ar": "المزرعة",
+            "en": "The farm"
           }
         },
         {
@@ -794,40 +918,40 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "الموسم في أختام",
-            "en": "The season in seals"
+            "ar": "أرقام الموسم",
+            "en": "This season in numbers"
           }
         },
         {
-          "id": "text",
-          "type": "string",
-          "format": "textarea",
-          "label": "النص",
-          "icon": "sicon-paragraph",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 800,
-          "value": {
-            "ar": "اضغط الختم ليشغّل لقطة النخلة أو التمر.",
-            "en": "Tap a seal to play the palm or the dates."
-          }
-        },
-        {
-          "id": "clips",
+          "id": "items",
           "type": "collection",
           "format": "collection",
           "required": true,
           "minLength": 1,
           "maxLength": 6,
-          "item_label": "ختم",
+          "item_label": "رقم",
           "fields": [
             {
-              "id": "clips.title",
+              "id": "items.value",
               "type": "string",
               "format": "text",
-              "label": "العنوان",
+              "label": "الرقم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 20,
+              "value": {
+                "ar": "١٠٠٠",
+                "en": "1,000"
+              }
+            },
+            {
+              "id": "items.label",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
@@ -835,88 +959,64 @@
               "minLength": 0,
               "maxLength": 60,
               "value": {
-                "ar": "النخلة والثمر",
-                "en": "Palm and fruit"
+                "ar": "عميل",
+                "en": "customers"
               }
-            },
-            {
-              "id": "clips.caption",
-              "type": "string",
-              "format": "text",
-              "label": "سطر صغير",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": true,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 80,
-              "value": {
-                "ar": "بريدة",
-                "en": "Buraydah"
-              }
-            },
-            {
-              "id": "clips.poster",
-              "type": "string",
-              "format": "image",
-              "label": "صورة الغلاف",
-              "icon": "sicon-image",
-              "required": false,
-              "description": "المقاس المقترح 800×800 بكسل، تُقص ختماً.",
-              "value": ""
-            },
-            {
-              "id": "clips.video",
-              "type": "string",
-              "format": "text",
-              "label": "رابط الفيديو",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": false,
-              "required": false,
-              "description": "ملف mp4 مباشر.",
-              "minLength": 0,
-              "maxLength": 180,
-              "value": ""
             }
           ],
           "value": [
             {
-              "clips.title": {
-                "ar": "النخلة والثمر",
-                "en": "Palm and fruit"
+              "items.value": {
+                "ar": "٣٢٠٠",
+                "en": "3,200"
               },
-              "clips.caption": {
-                "ar": "على الشجرة",
-                "en": "On the tree"
-              },
-              "clips.poster": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900",
-              "clips.video": "https://videos.pexels.com/video-files/14158721/14158721-sd_960_506_30fps.mp4"
+              "items.label": {
+                "ar": "نخلة في مزارعنا",
+                "en": "palms on our farms"
+              }
             },
             {
-              "clips.title": {
-                "ar": "السعف",
-                "en": "The fronds"
+              "items.value": {
+                "ar": "٤٨ طن",
+                "en": "48 t"
               },
-              "clips.caption": {
-                "ar": "من تحت",
-                "en": "From below"
-              },
-              "clips.poster": "https://images.pexels.com/photos/5155702/pexels-photo-5155702.jpeg?auto=compress&cs=tinysrgb&w=500",
-              "clips.video": "https://videos.pexels.com/video-files/14160251/14160251-sd_960_506_30fps.mp4"
+              "items.label": {
+                "ar": "فُرزت هذا الموسم",
+                "en": "sorted this season"
+              }
             },
             {
-              "clips.title": {
-                "ar": "تمر الصحفة",
-                "en": "Dates in the bowl"
+              "items.value": {
+                "ar": "١٢٤٠",
+                "en": "1,240"
               },
-              "clips.caption": {
-                "ar": "جاهز للتقديم",
-                "en": "Ready to serve"
+              "items.label": {
+                "ar": "تقييماً موثّقاً",
+                "en": "verified reviews"
+              }
+            },
+            {
+              "items.value": {
+                "ar": "٢٧",
+                "en": "27"
               },
-              "clips.poster": "https://images.pexels.com/photos/15807109/pexels-photo-15807109.jpeg?auto=compress&cs=tinysrgb&w=1200",
-              "clips.video": "https://videos.pexels.com/video-files/20497133/20497133-sd_640_360_25fps.mp4"
+              "items.label": {
+                "ar": "مدينة يصلها التوصيل",
+                "en": "cities we deliver to"
+              }
             }
           ]
+        },
+        {
+          "id": "count_up",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عدّ الأرقام عند الظهور",
+          "icon": "sicon-toggle-off",
+          "required": false,
+          "description": "تبدأ الأرقام من الصفر وتعدّ حتى قيمتها أول مرة يظهر القسم.",
+          "value": true,
+          "selected": true
         },
         {
           "id": "bg_color",
@@ -971,7 +1071,306 @@
           ]
         }
       ],
-      "key": "813695b2-e5c5-420a-91ff-a8b6a7840769",
+      "key": "3e009930-6fdd-44cc-841a-a76be2ab37ce",
+      "image": ""
+    },
+    {
+      "title": "خصم الكميات",
+      "icon": "sicon-calculator",
+      "name": "bulk-tiers",
+      "props": {
+        "min-height": "460px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "للمناسبات والشركات",
+            "en": "Occasions and companies"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "كلما زادت الصناديق قلّ السعر",
+            "en": "More boxes, lower price"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "حرّك المؤشر لترى خصمك على هدايا رمضان والأعياد والشركات.",
+            "en": "Move the slider to see your discount for Ramadan, Eid and corporate gifts."
+          }
+        },
+        {
+          "id": "unit_price",
+          "type": "number",
+          "format": "number",
+          "inputType": "number",
+          "label": "سعر الصندوق الواحد",
+          "icon": "sicon-calculator",
+          "required": false,
+          "description": null,
+          "minimum": 1,
+          "maximum": 100000,
+          "value": 145
+        },
+        {
+          "id": "unit_name",
+          "type": "string",
+          "format": "text",
+          "label": "اسم الوحدة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 20,
+          "value": {
+            "ar": "صندوق",
+            "en": "boxes"
+          }
+        },
+        {
+          "id": "qty_label",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان المؤشر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 30,
+          "value": {
+            "ar": "عدد الصناديق",
+            "en": "Number of boxes"
+          }
+        },
+        {
+          "id": "start_qty",
+          "type": "number",
+          "format": "number",
+          "inputType": "number",
+          "label": "العدد عند الفتح",
+          "icon": "sicon-calculator",
+          "required": false,
+          "description": null,
+          "minimum": 1,
+          "maximum": 1000,
+          "value": 25
+        },
+        {
+          "id": "max_qty",
+          "type": "number",
+          "format": "number",
+          "inputType": "number",
+          "label": "أقصى عدد في المؤشر",
+          "icon": "sicon-calculator",
+          "required": false,
+          "description": null,
+          "minimum": 2,
+          "maximum": 5000,
+          "value": 200
+        },
+        {
+          "id": "tiers",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "شريحة",
+          "fields": [
+            {
+              "id": "tiers.name",
+              "type": "string",
+              "format": "text",
+              "label": "اسم الشريحة",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "عائلي",
+                "en": "Family"
+              }
+            },
+            {
+              "id": "tiers.from",
+              "type": "string",
+              "format": "text",
+              "label": "تبدأ من عدد",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": "1"
+            },
+            {
+              "id": "tiers.off",
+              "type": "string",
+              "format": "text",
+              "label": "نسبة الخصم ٪",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": "0"
+            }
+          ],
+          "value": [
+            {
+              "tiers.name": {
+                "ar": "فردي",
+                "en": "Single"
+              },
+              "tiers.from": "1",
+              "tiers.off": "0"
+            },
+            {
+              "tiers.name": {
+                "ar": "عائلي",
+                "en": "Family"
+              },
+              "tiers.from": "10",
+              "tiers.off": "8"
+            },
+            {
+              "tiers.name": {
+                "ar": "مناسبات",
+                "en": "Occasions"
+              },
+              "tiers.from": "30",
+              "tiers.off": "15"
+            },
+            {
+              "tiers.name": {
+                "ar": "شركات",
+                "en": "Corporate"
+              },
+              "tiers.from": "80",
+              "tiers.off": "22"
+            }
+          ]
+        },
+        {
+          "id": "button",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "اطلب الكمية",
+            "en": "Order this quantity"
+          }
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "multilanguage": false,
+          "required": false,
+          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+          "minLength": 0,
+          "maxLength": 500,
+          "value": ""
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "dcdef3d4-1098-46b7-a45c-1ccdcd13d514",
       "image": ""
     },
     {
@@ -1398,305 +1797,6 @@
       "image": ""
     },
     {
-      "title": "خصم الكميات",
-      "icon": "sicon-calculator",
-      "name": "bulk-tiers",
-      "props": {
-        "min-height": "460px"
-      },
-      "fields": [
-        {
-          "id": "kicker",
-          "type": "string",
-          "format": "text",
-          "label": "السطر العلوي",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "للمناسبات والشركات",
-            "en": "Occasions and companies"
-          }
-        },
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان القسم",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "كلما زادت الصناديق قلّ السعر",
-            "en": "More boxes, lower price"
-          }
-        },
-        {
-          "id": "text",
-          "type": "string",
-          "format": "textarea",
-          "label": "النص",
-          "icon": "sicon-paragraph",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 800,
-          "value": {
-            "ar": "حرّك المؤشر لترى خصمك على هدايا رمضان والأعياد والشركات.",
-            "en": "Move the slider to see your discount for Ramadan, Eid and corporate gifts."
-          }
-        },
-        {
-          "id": "unit_price",
-          "type": "number",
-          "format": "number",
-          "inputType": "number",
-          "label": "سعر الصندوق الواحد",
-          "icon": "sicon-calculator",
-          "required": false,
-          "description": null,
-          "minimum": 1,
-          "maximum": 100000,
-          "value": 145
-        },
-        {
-          "id": "unit_name",
-          "type": "string",
-          "format": "text",
-          "label": "اسم الوحدة",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 20,
-          "value": {
-            "ar": "صندوق",
-            "en": "boxes"
-          }
-        },
-        {
-          "id": "qty_label",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان المؤشر",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 30,
-          "value": {
-            "ar": "عدد الصناديق",
-            "en": "Number of boxes"
-          }
-        },
-        {
-          "id": "start_qty",
-          "type": "number",
-          "format": "number",
-          "inputType": "number",
-          "label": "العدد عند الفتح",
-          "icon": "sicon-calculator",
-          "required": false,
-          "description": null,
-          "minimum": 1,
-          "maximum": 1000,
-          "value": 25
-        },
-        {
-          "id": "max_qty",
-          "type": "number",
-          "format": "number",
-          "inputType": "number",
-          "label": "أقصى عدد في المؤشر",
-          "icon": "sicon-calculator",
-          "required": false,
-          "description": null,
-          "minimum": 2,
-          "maximum": 5000,
-          "value": 200
-        },
-        {
-          "id": "tiers",
-          "type": "collection",
-          "format": "collection",
-          "required": true,
-          "minLength": 1,
-          "maxLength": 6,
-          "item_label": "شريحة",
-          "fields": [
-            {
-              "id": "tiers.name",
-              "type": "string",
-              "format": "text",
-              "label": "اسم الشريحة",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": true,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 30,
-              "value": {
-                "ar": "عائلي",
-                "en": "Family"
-              }
-            },
-            {
-              "id": "tiers.from",
-              "type": "string",
-              "format": "text",
-              "label": "تبدأ من عدد",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": false,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 180,
-              "value": "1"
-            },
-            {
-              "id": "tiers.off",
-              "type": "string",
-              "format": "text",
-              "label": "نسبة الخصم ٪",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": false,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 180,
-              "value": "0"
-            }
-          ],
-          "value": [
-            {
-              "tiers.name": {
-                "ar": "فردي",
-                "en": "Single"
-              },
-              "tiers.from": "1",
-              "tiers.off": "0"
-            },
-            {
-              "tiers.name": {
-                "ar": "عائلي",
-                "en": "Family"
-              },
-              "tiers.from": "10",
-              "tiers.off": "8"
-            },
-            {
-              "tiers.name": {
-                "ar": "مناسبات",
-                "en": "Occasions"
-              },
-              "tiers.from": "30",
-              "tiers.off": "15"
-            },
-            {
-              "tiers.name": {
-                "ar": "شركات",
-                "en": "Corporate"
-              },
-              "tiers.from": "80",
-              "tiers.off": "22"
-            }
-          ]
-        },
-        {
-          "id": "button",
-          "type": "string",
-          "format": "text",
-          "label": "نص الزر",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "اطلب الكمية",
-            "en": "Order this quantity"
-          }
-        },
-        {
-          "id": "url",
-          "type": "string",
-          "format": "text",
-          "label": "رابط الزر",
-          "icon": "sicon-link",
-          "multilanguage": false,
-          "required": false,
-          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
-          "minLength": 0,
-          "maxLength": 500,
-          "value": ""
-        },
-        {
-          "id": "bg_color",
-          "type": "string",
-          "format": "color",
-          "inputType": "color",
-          "label": "لون الخلفية",
-          "icon": "sicon-format-fill",
-          "required": false,
-          "description": null,
-          "value": ""
-        },
-        {
-          "id": "color_scheme",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "Manual",
-          "label": "وضع الألوان",
-          "icon": "sicon-list",
-          "required": false,
-          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
-          "options": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            },
-            {
-              "label": "فاتح دائماً",
-              "value": "light",
-              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
-            },
-            {
-              "label": "داكن دائماً",
-              "value": "dark",
-              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
-            }
-          ],
-          "selected": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ],
-          "value": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ]
-        }
-      ],
-      "key": "dcdef3d4-1098-46b7-a45c-1ccdcd13d514",
-      "image": ""
-    },
-    {
       "title": "آراء المجلس",
       "icon": "sicon-chat",
       "name": "majlis-notes",
@@ -2050,9 +2150,225 @@
       "image": ""
     },
     {
-      "title": "أسئلة التمر",
-      "icon": "sicon-help",
-      "name": "date-faq",
+      "title": "أختام الريل",
+      "icon": "sicon-play",
+      "name": "seal-reels",
+      "props": {
+        "min-height": "520px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "من المزرعة",
+            "en": "From the farm"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "الموسم في أختام",
+            "en": "The season in seals"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "اضغط الختم ليشغّل لقطة النخلة أو التمر.",
+            "en": "Tap a seal to play the palm or the dates."
+          }
+        },
+        {
+          "id": "clips",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "ختم",
+          "fields": [
+            {
+              "id": "clips.title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 60,
+              "value": {
+                "ar": "النخلة والثمر",
+                "en": "Palm and fruit"
+              }
+            },
+            {
+              "id": "clips.caption",
+              "type": "string",
+              "format": "text",
+              "label": "سطر صغير",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 80,
+              "value": {
+                "ar": "بريدة",
+                "en": "Buraydah"
+              }
+            },
+            {
+              "id": "clips.poster",
+              "type": "string",
+              "format": "image",
+              "label": "صورة الغلاف",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 800×800 بكسل، تُقص ختماً.",
+              "value": ""
+            },
+            {
+              "id": "clips.video",
+              "type": "string",
+              "format": "text",
+              "label": "رابط الفيديو",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": "ملف mp4 مباشر.",
+              "minLength": 0,
+              "maxLength": 180,
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "clips.title": {
+                "ar": "النخلة والثمر",
+                "en": "Palm and fruit"
+              },
+              "clips.caption": {
+                "ar": "على الشجرة",
+                "en": "On the tree"
+              },
+              "clips.poster": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900",
+              "clips.video": "https://videos.pexels.com/video-files/14158721/14158721-sd_960_506_30fps.mp4"
+            },
+            {
+              "clips.title": {
+                "ar": "السعف",
+                "en": "The fronds"
+              },
+              "clips.caption": {
+                "ar": "من تحت",
+                "en": "From below"
+              },
+              "clips.poster": "https://images.pexels.com/photos/5155702/pexels-photo-5155702.jpeg?auto=compress&cs=tinysrgb&w=500",
+              "clips.video": "https://videos.pexels.com/video-files/14160251/14160251-sd_960_506_30fps.mp4"
+            },
+            {
+              "clips.title": {
+                "ar": "تمر الصحفة",
+                "en": "Dates in the bowl"
+              },
+              "clips.caption": {
+                "ar": "جاهز للتقديم",
+                "en": "Ready to serve"
+              },
+              "clips.poster": "https://images.pexels.com/photos/15807109/pexels-photo-15807109.jpeg?auto=compress&cs=tinysrgb&w=1200",
+              "clips.video": "https://videos.pexels.com/video-files/20497133/20497133-sd_640_360_25fps.mp4"
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "813695b2-e5c5-420a-91ff-a8b6a7840769",
+      "image": ""
+    },
+    {
+      "title": "من النخلة إلى الصندوق",
+      "icon": "sicon-time",
+      "name": "harvest-path",
       "props": {
         "min-height": "420px"
       },
@@ -2069,8 +2385,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "قبل أن تطلب",
-            "en": "Before you order"
+            "ar": "رحلة التمرة",
+            "en": "The date's journey"
           }
         },
         {
@@ -2085,8 +2401,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "أسئلة يسألها الجميع",
-            "en": "Questions everyone asks"
+            "ar": "من النخلة إلى صندوقك في أربع خطوات",
+            "en": "From palm to your box in four steps"
           }
         },
         {
@@ -2106,35 +2422,51 @@
           }
         },
         {
-          "id": "items",
+          "id": "steps",
           "type": "collection",
           "format": "collection",
           "required": true,
           "minLength": 1,
-          "maxLength": 12,
-          "item_label": "سؤال",
+          "maxLength": 6,
+          "item_label": "خطوة",
           "fields": [
             {
-              "id": "items.q",
+              "id": "steps.title",
               "type": "string",
               "format": "text",
-              "label": "السؤال",
+              "label": "العنوان",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 160,
+              "maxLength": 50,
               "value": {
                 "ar": "",
                 "en": ""
               }
             },
             {
-              "id": "items.a",
+              "id": "steps.when",
+              "type": "string",
+              "format": "text",
+              "label": "الموعد",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "steps.text",
               "type": "string",
               "format": "textarea",
-              "label": "الجواب",
+              "label": "الوصف",
               "icon": "sicon-paragraph",
               "multilanguage": true,
               "required": false,
@@ -2145,48 +2477,78 @@
                 "ar": "",
                 "en": ""
               }
+            },
+            {
+              "id": "steps.image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 300×300 بكسل، تُقص دائرية.",
+              "value": ""
             }
           ],
           "value": [
             {
-              "items.q": {
-                "ar": "كم يبقى التمر طرياً بعد الوصول؟",
-                "en": "How long do the dates stay soft?"
+              "steps.title": {
+                "ar": "القطف",
+                "en": "Picking"
               },
-              "items.a": {
-                "ar": "حتى ٣ أشهر في الثلاجة، وحتى سنة في الفريزر دون أن يتغير طعمه.",
-                "en": "Up to 3 months in the fridge and up to a year in the freezer without changing taste."
-              }
+              "steps.when": {
+                "ar": "أغسطس – سبتمبر",
+                "en": "Aug – Sep"
+              },
+              "steps.text": {
+                "ar": "نقطف العذوق عند اكتمال النضج في مزارع بريدة.",
+                "en": "Bunches are picked at full ripeness in Buraydah farms."
+              },
+              "steps.image": "https://images.pexels.com/photos/5155702/pexels-photo-5155702.jpeg?auto=compress&cs=tinysrgb&w=500"
             },
             {
-              "items.q": {
-                "ar": "هل التوصيل مبرّد لكل المدن؟",
-                "en": "Is chilled delivery available everywhere?"
+              "steps.title": {
+                "ar": "الفرز اليدوي",
+                "en": "Hand sorting"
               },
-              "items.a": {
-                "ar": "نعم داخل المملكة، ويصل خلال ٢٤–٧٢ ساعة حسب المدينة.",
-                "en": "Yes, across the Kingdom, within 24–72 hours depending on the city."
-              }
+              "steps.when": {
+                "ar": "خلال ٢٤ ساعة",
+                "en": "Within 24 hours"
+              },
+              "steps.text": {
+                "ar": "نستبعد الحبات المكسورة والجافة، ونفرز حسب الحجم.",
+                "en": "Broken and dry dates are removed and the rest sorted by size."
+              },
+              "steps.image": "https://images.pexels.com/photos/17877978/pexels-photo-17877978.jpeg?auto=compress&cs=tinysrgb&w=500"
             },
             {
-              "items.q": {
-                "ar": "هل يمكن طباعة شعار الشركة على الصندوق؟",
-                "en": "Can you print our company logo on the box?"
+              "steps.title": {
+                "ar": "التبريد",
+                "en": "Chilling"
               },
-              "items.a": {
-                "ar": "نعم للطلبات من ٣٠ صندوقاً، وتحتاج الطباعة ٣ أيام عمل.",
-                "en": "Yes, for orders of 30 boxes or more; printing takes 3 working days."
-              }
+              "steps.when": {
+                "ar": "٤ درجات",
+                "en": "4°C"
+              },
+              "steps.text": {
+                "ar": "تُحفظ الدفعة مبرّدة حتى لا تفقد طراوتها.",
+                "en": "Each batch is kept chilled to keep it soft."
+              },
+              "steps.image": "https://images.pexels.com/photos/17302469/pexels-photo-17302469.jpeg?auto=compress&cs=tinysrgb&w=500"
             },
             {
-              "items.q": {
-                "ar": "ماذا لو وصل الصندوق متضرراً؟",
-                "en": "What if the box arrives damaged?"
+              "steps.title": {
+                "ar": "التغليف والشحن",
+                "en": "Packing and shipping"
               },
-              "items.a": {
-                "ar": "صوّره خلال ٤٨ ساعة وأرسله لنا على واتساب، ونرسل بديلاً دون تكلفة.",
-                "en": "Photograph it within 48 hours and send it on WhatsApp; we send a replacement free."
-              }
+              "steps.when": {
+                "ar": "يوم الطلب",
+                "en": "On order day"
+              },
+              "steps.text": {
+                "ar": "نعبّئ صندوقك يوم الطلب ويصلك مبرّداً.",
+                "en": "Your box is packed the day you order and arrives chilled."
+              },
+              "steps.image": "https://images.pexels.com/photos/5194091/pexels-photo-5194091.jpeg?auto=compress&cs=tinysrgb&w=500"
             }
           ]
         },
@@ -2243,15 +2605,15 @@
           ]
         }
       ],
-      "key": "c8a6dd53-2763-4495-a2ab-ffbad5d23705",
+      "key": "5420d6bc-a7a7-4c3d-b7f3-7cc43ab83237",
       "image": ""
     },
     {
-      "title": "أرقام المزرعة (إحصائيات)",
-      "icon": "sicon-star",
-      "name": "palm-tally",
+      "title": "جدول الفرز",
+      "icon": "sicon-list",
+      "name": "grade-table",
       "props": {
-        "min-height": "340px"
+        "min-height": "460px"
       },
       "fields": [
         {
@@ -2266,8 +2628,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "المزرعة",
-            "en": "The farm"
+            "ar": "الفرز",
+            "en": "Grading"
           }
         },
         {
@@ -2282,105 +2644,246 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "أرقام الموسم",
-            "en": "This season in numbers"
+            "ar": "جدول الفرز: اعرف ماذا تدفع",
+            "en": "Grading table: know what you pay for"
           }
         },
         {
-          "id": "items",
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "rows",
+          "type": "string",
+          "format": "textarea",
+          "label": "أسطر المقارنة (سطر لكل معيار)",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "حجم الحبة\nنسبة الرطوبة\nطريقة الفرز\nالتغليف",
+            "en": "Date size\nMoisture\nSorting\nPacking"
+          }
+        },
+        {
+          "id": "price_label",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان سطر السعر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 30,
+          "value": {
+            "ar": "سعر الكيلو",
+            "en": "Price per kg"
+          }
+        },
+        {
+          "id": "grades",
           "type": "collection",
           "format": "collection",
           "required": true,
           "minLength": 1,
-          "maxLength": 6,
-          "item_label": "رقم",
+          "maxLength": 4,
+          "item_label": "درجة",
           "fields": [
             {
-              "id": "items.value",
+              "id": "grades.name",
               "type": "string",
               "format": "text",
-              "label": "الرقم",
+              "label": "اسم الدرجة",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 20,
+              "maxLength": 30,
               "value": {
-                "ar": "١٠٠٠",
-                "en": "1,000"
+                "ar": "ممتاز",
+                "en": "Premium"
               }
             },
             {
-              "id": "items.label",
+              "id": "grades.sub",
               "type": "string",
               "format": "text",
-              "label": "الوصف",
+              "label": "سطر صغير",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 60,
+              "maxLength": 40,
               "value": {
-                "ar": "عميل",
-                "en": "customers"
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "grades.values",
+              "type": "string",
+              "format": "textarea",
+              "label": "القيم (سطر لكل معيار بنفس الترتيب)",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 800,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "grades.price",
+              "type": "string",
+              "format": "text",
+              "label": "السعر",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "grades.pick",
+              "type": "boolean",
+              "format": "switch",
+              "label": "تمييز هذا العمود",
+              "icon": "sicon-toggle-off",
+              "required": false,
+              "description": null,
+              "value": false,
+              "selected": false
+            },
+            {
+              "id": "grades.flag",
+              "type": "string",
+              "format": "text",
+              "label": "شارة التمييز",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "الأكثر طلباً",
+                "en": "Most ordered"
               }
             }
           ],
           "value": [
             {
-              "items.value": {
-                "ar": "٣٢٠٠",
-                "en": "3,200"
+              "grades.name": {
+                "ar": "عادي",
+                "en": "Standard"
               },
-              "items.label": {
-                "ar": "نخلة في مزارعنا",
-                "en": "palms on our farms"
+              "grades.sub": {
+                "ar": "للاستخدام اليومي",
+                "en": "Everyday"
+              },
+              "grades.values": {
+                "ar": "متوسط\n٢٢٪\nآلي\nكيس",
+                "en": "Medium\n22%\nMachine\nBag"
+              },
+              "grades.price": {
+                "ar": "٣٥ ر.س",
+                "en": "SAR 35"
+              },
+              "grades.pick": false,
+              "grades.flag": {
+                "ar": "",
+                "en": ""
               }
             },
             {
-              "items.value": {
-                "ar": "٤٨ طن",
-                "en": "48 t"
+              "grades.name": {
+                "ar": "ممتاز",
+                "en": "Premium"
               },
-              "items.label": {
-                "ar": "فُرزت هذا الموسم",
-                "en": "sorted this season"
+              "grades.sub": {
+                "ar": "للضيافة",
+                "en": "For guests"
+              },
+              "grades.values": {
+                "ar": "كبير\n١٨٪\nيدوي\nعلبة كرتون",
+                "en": "Large\n18%\nBy hand\nCarton box"
+              },
+              "grades.price": {
+                "ar": "٥٥ ر.س",
+                "en": "SAR 55"
+              },
+              "grades.pick": true,
+              "grades.flag": {
+                "ar": "الأكثر طلباً",
+                "en": "Most ordered"
               }
             },
             {
-              "items.value": {
-                "ar": "١٢٤٠",
-                "en": "1,240"
+              "grades.name": {
+                "ar": "ملكي",
+                "en": "Royal"
               },
-              "items.label": {
-                "ar": "تقييماً موثّقاً",
-                "en": "verified reviews"
-              }
-            },
-            {
-              "items.value": {
-                "ar": "٢٧",
-                "en": "27"
+              "grades.sub": {
+                "ar": "للهدايا",
+                "en": "For gifts"
               },
-              "items.label": {
-                "ar": "مدينة يصلها التوصيل",
-                "en": "cities we deliver to"
+              "grades.values": {
+                "ar": "كبير جداً\n١٦٪\nيدوي مرتين\nصندوق خشب",
+                "en": "Extra large\n16%\nTwice by hand\nWooden box"
+              },
+              "grades.price": {
+                "ar": "٨٥ ر.س",
+                "en": "SAR 85"
+              },
+              "grades.pick": false,
+              "grades.flag": {
+                "ar": "",
+                "en": ""
               }
             }
           ]
         },
         {
-          "id": "count_up",
-          "type": "boolean",
-          "format": "switch",
-          "label": "عدّ الأرقام عند الظهور",
-          "icon": "sicon-toggle-off",
+          "id": "note",
+          "type": "string",
+          "format": "text",
+          "label": "ملاحظة تحت الجدول",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
           "required": false,
-          "description": "تبدأ الأرقام من الصفر وتعدّ حتى قيمتها أول مرة يظهر القسم.",
-          "value": true,
-          "selected": true
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "نسبة الرطوبة تُقاس في المختبر لكل دفعة وتُكتب على الصندوق.",
+            "en": "Moisture is lab-tested for every batch and printed on the box."
+          }
         },
         {
           "id": "bg_color",
@@ -2435,7 +2938,7 @@
           ]
         }
       ],
-      "key": "3e009930-6fdd-44cc-841a-a76be2ab37ce",
+      "key": "2db2b0cf-2082-4d06-b86d-ba6fdaf33f3c",
       "image": ""
     },
     {
@@ -2648,6 +3151,203 @@
         }
       ],
       "key": "6cce6757-c2fd-4083-8611-6e1d5d7720b7",
+      "image": ""
+    },
+    {
+      "title": "أسئلة التمر",
+      "icon": "sicon-help",
+      "name": "date-faq",
+      "props": {
+        "min-height": "420px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "قبل أن تطلب",
+            "en": "Before you order"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "أسئلة يسألها الجميع",
+            "en": "Questions everyone asks"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 12,
+          "item_label": "سؤال",
+          "fields": [
+            {
+              "id": "items.q",
+              "type": "string",
+              "format": "text",
+              "label": "السؤال",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 160,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "items.a",
+              "type": "string",
+              "format": "textarea",
+              "label": "الجواب",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 800,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ],
+          "value": [
+            {
+              "items.q": {
+                "ar": "كم يبقى التمر طرياً بعد الوصول؟",
+                "en": "How long do the dates stay soft?"
+              },
+              "items.a": {
+                "ar": "حتى ٣ أشهر في الثلاجة، وحتى سنة في الفريزر دون أن يتغير طعمه.",
+                "en": "Up to 3 months in the fridge and up to a year in the freezer without changing taste."
+              }
+            },
+            {
+              "items.q": {
+                "ar": "هل التوصيل مبرّد لكل المدن؟",
+                "en": "Is chilled delivery available everywhere?"
+              },
+              "items.a": {
+                "ar": "نعم داخل المملكة، ويصل خلال ٢٤–٧٢ ساعة حسب المدينة.",
+                "en": "Yes, across the Kingdom, within 24–72 hours depending on the city."
+              }
+            },
+            {
+              "items.q": {
+                "ar": "هل يمكن طباعة شعار الشركة على الصندوق؟",
+                "en": "Can you print our company logo on the box?"
+              },
+              "items.a": {
+                "ar": "نعم للطلبات من ٣٠ صندوقاً، وتحتاج الطباعة ٣ أيام عمل.",
+                "en": "Yes, for orders of 30 boxes or more; printing takes 3 working days."
+              }
+            },
+            {
+              "items.q": {
+                "ar": "ماذا لو وصل الصندوق متضرراً؟",
+                "en": "What if the box arrives damaged?"
+              },
+              "items.a": {
+                "ar": "صوّره خلال ٤٨ ساعة وأرسله لنا على واتساب، ونرسل بديلاً دون تكلفة.",
+                "en": "Photograph it within 48 hours and send it on WhatsApp; we send a replacement free."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "c8a6dd53-2763-4495-a2ab-ffbad5d23705",
       "image": ""
     },
     {
@@ -3139,6 +3839,245 @@
         }
       ],
       "key": "17363b68-edbf-4483-8efd-9649f3846c2e",
+      "image": ""
+    },
+    {
+      "title": "ختم الموسم",
+      "icon": "sicon-star",
+      "name": "harvest-seal",
+      "props": {
+        "min-height": "0"
+      },
+      "fields": [
+        {
+          "id": "show",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار ختم العرض",
+          "icon": "sicon-toggle-off",
+          "required": false,
+          "description": "يظهر ختم مثمّن في وسط الصفحة بعد المدة المحددة، وختم صغير يبقى لإعادة فتحه. في المعاينة اضغط الختم الصغير لعرضه.",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "delay",
+          "type": "string",
+          "format": "text",
+          "label": "بعد كم ثانية",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": "رقم. صفر يعني فور فتح الصفحة.",
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "6"
+        },
+        {
+          "id": "once",
+          "type": "boolean",
+          "format": "switch",
+          "label": "مرة واحدة في الزيارة",
+          "icon": "sicon-toggle-off",
+          "required": false,
+          "description": "إذا أغلقه الزائر لا يعود تلقائياً في هذه الزيارة.",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "seal",
+          "type": "string",
+          "format": "text",
+          "label": "نص الختم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 12,
+          "value": {
+            "ar": "موسم",
+            "en": "Season"
+          }
+        },
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "عرض الصندوق",
+            "en": "Box offer"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "صندوق سكري ٣ كيلو",
+            "en": "A 3 kg Sukkari box"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "اطلب صندوقين هذا الأسبوع والتوصيل المبرّد مجاناً داخل القصيم.",
+            "en": "Order two boxes this week and chilled delivery is free inside Qassim."
+          }
+        },
+        {
+          "id": "weight",
+          "type": "string",
+          "format": "text",
+          "label": "الوزن",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 24,
+          "value": {
+            "ar": "٣ كيلو",
+            "en": "3 kg"
+          }
+        },
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الصنف",
+          "icon": "sicon-image",
+          "required": false,
+          "description": "المقاس المقترح 800×800 بكسل، تُقص ختماً مثمّناً.",
+          "value": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900"
+        },
+        {
+          "id": "price",
+          "type": "string",
+          "format": "text",
+          "label": "السعر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 30,
+          "value": {
+            "ar": "١٤٥ ر.س",
+            "en": "SAR 145"
+          }
+        },
+        {
+          "id": "old_price",
+          "type": "string",
+          "format": "text",
+          "label": "السعر قبل الخصم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 30,
+          "value": {
+            "ar": "١٧٥ ر.س",
+            "en": "SAR 175"
+          }
+        },
+        {
+          "id": "button",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "اطلب الصندوق",
+            "en": "Order the box"
+          }
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "multilanguage": false,
+          "required": false,
+          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+          "minLength": 0,
+          "maxLength": 500,
+          "value": "#box"
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "78131c63-569a-448f-b622-6e99b6cfa961",
       "image": ""
     }
   ]

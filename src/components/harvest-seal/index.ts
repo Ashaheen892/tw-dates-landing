@@ -10,7 +10,7 @@ const octagon = "polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0
 const css = `
 .nk-seal-host { height: 0; min-height: 0; overflow: visible; background: transparent; container-type: normal; }
 .nk-seal-hint { margin: 12px; text-align: center; }
-.nk-seal-pin { position: fixed; z-index: 70; top: 38%; inset-inline-start: 14px; width: 76px; height: 76px; display: grid; place-items: center; padding: 8px; border: 0; background: var(--color-primary, #3a2414); color: var(--color-primary-reverse, #fffaf2); font-family: var(--font-main, inherit); font-size: .72rem; font-weight: 700; cursor: pointer; clip-path: ${octagon}; }
+.nk-seal-pin { position: fixed; z-index: 70; bottom: 84px; inset-inline-start: 14px; width: 72px; height: 72px; display: grid; place-items: center; padding: 8px; border: 0; background: var(--color-primary, #3a2414); color: var(--color-primary-reverse, #fffaf2); font-family: var(--font-main, inherit); font-size: .72rem; font-weight: 700; cursor: pointer; clip-path: ${octagon}; }
 .nk-seal-back { position: fixed; z-index: 120; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(58 36 20 / 62%); }
 .nk-seal-mark { position: relative; width: min(520px, 92vw); height: min(520px, 92vw); aspect-ratio: 1; overflow: hidden; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 78px 72px 64px; text-align: center; color: var(--ink, #3a2414); background: var(--card, #fffaf2); font-family: var(--font-main, inherit); clip-path: ${octagon}; filter: drop-shadow(0 22px 30px rgb(58 36 20 / 32%)); }
 .nk-seal-mark::before { content: ""; position: absolute; inset: 14px; pointer-events: none; clip-path: ${octagon}; box-shadow: inset 0 0 0 1.5px #c4802f; }
@@ -80,7 +80,7 @@ export default class HarvestSeal extends LitElement {
   private arm() {
     const cfg = getConfig(this.config);
     if (!flag(cfg.show)) return;
-    if (this.editing()) { this.open = true; return; }
+    if (this.editing()) return; // the small seal opens it, so it never covers the page while previewing
     if (flag(cfg.once) && this.remembered()) return;
     this.wait = window.setTimeout(() => { this.open = true; }, Math.max(0, numOf(cfg.delay, 6)) * 1000);
   }

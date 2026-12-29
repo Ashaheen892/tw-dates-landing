@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { getConfig, linkHref, localizedString } from "../../utils/config.js";
 import { schemeOf } from "../../utils/landing.js";
 import { mount } from "../../utils/section.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { emptyCopy, heading, rows } from "../../utils/ui.js";
 
 const octagon = "polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%)";
@@ -45,7 +45,7 @@ export default class FarmSeals extends LitElement {
     const items = rows<Record<string, any>>(cfg, "items")
       .map((row) => ({ name: localizedString(row.name), note: localizedString(row.note), logo: String(row.logo || "").trim(), url: linkHref(row.url) }))
       .filter((row) => row.name || row.logo);
-    const inner = (row: (typeof items)[number]) => html`<span class="nk-fs-seal">${row.logo ? html`<img src=${row.logo} alt=${row.name} loading="lazy" />` : html`<span class="nk-fs-letter" aria-hidden="true">${row.name.slice(0, 1)}</span>`}</span>${row.name ? html`<b>${row.name}</b>` : html`<b></b>`}${row.note ? html`<small>${row.note}</small>` : html`<small></small>`}`;
+    const inner = (row: (typeof items)[number]) => html`<span class="nk-fs-seal">${row.logo ? html`<img src=${row.logo} alt=${row.name} loading=${lazyMode()} />` : html`<span class="nk-fs-letter" aria-hidden="true">${row.name.slice(0, 1)}</span>`}</span>${row.name ? html`<b>${row.name}</b>` : html`<b></b>`}${row.note ? html`<small>${row.note}</small>` : html`<small></small>`}`;
     return html`<section id="brands" class=${`nk-root nk-sec nk-dots ${schemeOf(cfg)}`} style=${sectionStyle(cfg)}>
       <div class="nk-wrap">
         ${heading(cfg)}

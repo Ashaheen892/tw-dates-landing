@@ -4,8 +4,8 @@
         "en": "Dates Collection"
     },
     "description": {
-        "ar": "صفحتا هبوط لمتاجر التمور. القصيم تعرض الأصناف وجدول الفرز ورحلة التمرة ومنشئ الصندوق، والموسم تختصر الطريق إلى الصندوق وخصم الكميات.",
-        "en": "Two landing pages for date stores. Qassim shows the varieties, the grading table, the harvest journey and a box builder. Mawsim goes straight to the box and bulk discounts."
+        "ar": "صفحتا هبوط لمتاجر التمور. القصيم تعرض الأصناف وجدول الفرز ورحلة التمرة ومنشئ الصندوق، والموسم تبدأ بتقويم الحصاد وثلاثة أصناف ثم الصندوق وخصم الكميات.",
+        "en": "Two landing pages for date stores. Qassim shows the varieties, the grading table, the harvest journey and a box builder. Mawsim opens with the harvest calendar and three varieties, then the box and bulk discounts."
     },
     "author": {
         "name": "Saji",
@@ -13,7 +13,7 @@
         "url": "https://saji-tech.com/"
     },
     "author_email": "sajispprt@gmail.com",
-    "support_url": "https://github.com/Ashaheen892/tw-dates-landing",
+    "support_url": "https://saji-tech.com/",
     "repository": "https://github.com/Ashaheen892/tw-dates-landing",
     "features": [
         "landing-page-templates"
@@ -115,7 +115,7 @@
                     "icon": "sicon-image",
                     "required": false,
                     "description": "المقاس المقترح 1000×1250 بكسل (طولية). تُقص بقوس محرابي.",
-                    "value": "https://images.pexels.com/photos/17869814/pexels-photo-17869814.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    "value": "https://images.pexels.com/photos/15807109/pexels-photo-15807109.jpeg?auto=compress&cs=tinysrgb&w=1200"
                 },
                 {
                     "id": "image_alt",
@@ -129,8 +129,8 @@
                     "minLength": 0,
                     "maxLength": 180,
                     "value": {
-                        "ar": "تمر سكري في سلة خوص",
-                        "en": "Sukkari dates in a palm basket"
+                        "ar": "تمر سكري في إناء نحاسي",
+                        "en": "Sukkari dates in a brass bowl"
                     }
                 },
                 {
@@ -3633,7 +3633,7 @@
                     "label": "إظهار ختم العرض",
                     "icon": "sicon-toggle-off",
                     "required": false,
-                    "description": "يظهر ختم مثمّن في وسط الصفحة، وختم صغير يبقى لإعادة فتحه.",
+                    "description": "يظهر ختم مثمّن في وسط الصفحة بعد المدة المحددة، وختم صغير يبقى لإعادة فتحه. في المعاينة اضغط الختم الصغير لعرضه.",
                     "value": true,
                     "selected": true
                 },
@@ -4071,6 +4071,369 @@
                 }
             ],
             "key": "813695b2-e5c5-420a-91ff-a8b6a7840769",
+            "image": ""
+        },
+        {
+            "title": "واجهة الموسم",
+            "icon": "sicon-calendar-time",
+            "name": "season-hero",
+            "props": {
+                "min-height": "680px"
+            },
+            "fields": [
+                {
+                    "id": "kicker",
+                    "type": "string",
+                    "format": "text",
+                    "label": "السطر العلوي",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 50,
+                    "value": {
+                        "ar": "صناديق الموسم",
+                        "en": "Season boxes"
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "ثلاثة أصناف",
+                        "en": "Three varieties"
+                    }
+                },
+                {
+                    "id": "title_accent",
+                    "type": "string",
+                    "format": "text",
+                    "label": "الكلمة المميزة",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "في صندوق واحد",
+                        "en": "in one box"
+                    }
+                },
+                {
+                    "id": "text",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "النص",
+                    "icon": "sicon-paragraph",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 800,
+                    "value": {
+                        "ar": "سكري وعجوة ومجدول من محصول هذا الموسم، مفروزة ومغلفة وجاهزة للضيافة أو الإهداء.",
+                        "en": "Sukkari, Ajwa and Medjool from this season's harvest, sorted, packed and ready to serve or gift."
+                    }
+                },
+                {
+                    "id": "button",
+                    "type": "string",
+                    "format": "text",
+                    "label": "نص الزر",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": {
+                        "ar": "ركّب صندوقك",
+                        "en": "Build your box"
+                    }
+                },
+                {
+                    "id": "url",
+                    "type": "string",
+                    "format": "text",
+                    "label": "رابط الزر",
+                    "icon": "sicon-link",
+                    "multilanguage": false,
+                    "required": false,
+                    "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+                    "minLength": 0,
+                    "maxLength": 500,
+                    "value": "#box"
+                },
+                {
+                    "id": "price",
+                    "type": "string",
+                    "format": "text",
+                    "label": "السعر",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 30,
+                    "value": {
+                        "ar": "من ٩٥ ر.س",
+                        "en": "From SAR 95"
+                    }
+                },
+                {
+                    "id": "arches",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 3,
+                    "item_label": "قوس",
+                    "fields": [
+                        {
+                            "id": "arches.name",
+                            "type": "string",
+                            "format": "text",
+                            "label": "الصنف",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 30,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        },
+                        {
+                            "id": "arches.image",
+                            "type": "string",
+                            "format": "image",
+                            "label": "الصورة",
+                            "icon": "sicon-image",
+                            "required": false,
+                            "description": "المقاس المقترح 800×1000 بكسل (طولية).",
+                            "value": ""
+                        }
+                    ],
+                    "value": [
+                        {
+                            "arches.name": {
+                                "ar": "عجوة",
+                                "en": "Ajwa"
+                            },
+                            "arches.image": "https://images.pexels.com/photos/3993529/pexels-photo-3993529.jpeg?auto=compress&cs=tinysrgb&w=900"
+                        },
+                        {
+                            "arches.name": {
+                                "ar": "سكري",
+                                "en": "Sukkari"
+                            },
+                            "arches.image": "https://images.pexels.com/photos/20632754/pexels-photo-20632754.jpeg?auto=compress&cs=tinysrgb&w=900"
+                        },
+                        {
+                            "arches.name": {
+                                "ar": "مجدول",
+                                "en": "Medjool"
+                            },
+                            "arches.image": "https://images.pexels.com/photos/15913423/pexels-photo-15913423.jpeg?auto=compress&cs=tinysrgb&w=900"
+                        }
+                    ]
+                },
+                {
+                    "id": "stages",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 4,
+                    "item_label": "مرحلة",
+                    "fields": [
+                        {
+                            "id": "stages.month",
+                            "type": "string",
+                            "format": "text",
+                            "label": "الشهر",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 30,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        },
+                        {
+                            "id": "stages.name",
+                            "type": "string",
+                            "format": "text",
+                            "label": "المرحلة",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 30,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        },
+                        {
+                            "id": "stages.note",
+                            "type": "string",
+                            "format": "text",
+                            "label": "سطر صغير",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 60,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        }
+                    ],
+                    "value": [
+                        {
+                            "stages.month": {
+                                "ar": "يونيو",
+                                "en": "June"
+                            },
+                            "stages.name": {
+                                "ar": "خلال",
+                                "en": "Khalal"
+                            },
+                            "stages.note": {
+                                "ar": "لون أصفر وقوام مقرمش",
+                                "en": "Yellow and crisp"
+                            }
+                        },
+                        {
+                            "stages.month": {
+                                "ar": "أغسطس",
+                                "en": "August"
+                            },
+                            "stages.name": {
+                                "ar": "رطب",
+                                "en": "Rutab"
+                            },
+                            "stages.note": {
+                                "ar": "طري ويذوب",
+                                "en": "Soft and melting"
+                            }
+                        },
+                        {
+                            "stages.month": {
+                                "ar": "سبتمبر",
+                                "en": "September"
+                            },
+                            "stages.name": {
+                                "ar": "تمر",
+                                "en": "Tamr"
+                            },
+                            "stages.note": {
+                                "ar": "مكتمل النضج، وهو المتوفر الآن",
+                                "en": "Fully ripe, available now"
+                            }
+                        },
+                        {
+                            "stages.month": {
+                                "ar": "طوال السنة",
+                                "en": "All year"
+                            },
+                            "stages.name": {
+                                "ar": "مبرّد",
+                                "en": "Chilled"
+                            },
+                            "stages.note": {
+                                "ar": "محفوظ حتى الموسم القادم",
+                                "en": "Stored until next season"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "now",
+                    "type": "string",
+                    "format": "text",
+                    "label": "رقم المرحلة المميزة",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": false,
+                    "required": false,
+                    "description": "رقم المرحلة الحالية بالترتيب. صفر يلغي التمييز.",
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": "3"
+                },
+                {
+                    "id": "bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "icon": "sicon-format-fill",
+                    "required": false,
+                    "description": null,
+                    "value": ""
+                },
+                {
+                    "id": "color_scheme",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "label": "وضع الألوان",
+                    "icon": "sicon-list",
+                    "required": false,
+                    "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+                    "options": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        },
+                        {
+                            "label": "فاتح دائماً",
+                            "value": "light",
+                            "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+                        },
+                        {
+                            "label": "داكن دائماً",
+                            "value": "dark",
+                            "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        }
+                    ],
+                    "value": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        }
+                    ]
+                }
+            ],
+            "key": "fc5859e0-3328-426a-bfdf-8cc919ea8ed8",
             "image": ""
         }
     ],

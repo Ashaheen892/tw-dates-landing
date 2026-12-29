@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { getConfig, linkHref, localizedString } from "../../utils/config.js";
 import { schemeOf } from "../../utils/landing.js";
 import { mount } from "../../utils/section.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { emptyCopy, heading, rows } from "../../utils/ui.js";
 
 const css = `
@@ -41,7 +41,7 @@ export default class SouqPartners extends LitElement {
     const items = rows<Record<string, any>>(cfg, "items")
       .map((row) => ({ name: localizedString(row.name), role: localizedString(row.role), logo: String(row.logo || "").trim(), url: linkHref(row.url) }))
       .filter((row) => row.name);
-    const inner = (row: (typeof items)[number]) => html`${row.logo ? html`<img src=${row.logo} alt="" loading="lazy" />` : nothing}<b>${row.name}</b><i aria-hidden="true"></i>${row.role ? html`<small>${row.role}</small>` : nothing}`;
+    const inner = (row: (typeof items)[number]) => html`${row.logo ? html`<img src=${row.logo} alt="" loading=${lazyMode()} />` : nothing}<b>${row.name}</b><i aria-hidden="true"></i>${row.role ? html`<small>${row.role}</small>` : nothing}`;
     return html`<section id="partners" class=${`nk-root nk-sec ${schemeOf(cfg)}`} style=${sectionStyle(cfg)}>
       <div class="nk-wrap">
         ${heading({ kicker: cfg.kicker, title: cfg.title })}
